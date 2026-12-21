@@ -41,7 +41,8 @@ drag, and Escape cancels it.
 
 ## Pointer events
 
-- `GestureDetector { on_tap, on_hover, on_drag, on_scroll, child }` covers the common gestures.
+- `GestureDetector { on_tap, on_double_tap, on_hover, on_drag, on_scroll, child }` covers the
+  common gestures. `on_double_tap` fires on a second tap within 350 ms.
 - `PointerListener { on_event, cursor, child }` receives every pointer event for every button
   over its child. A handled primary press captures the pointer until release.
 - `MouseRegion { cursor, on_enter, on_exit, on_hover, child }` changes the cursor and reports hover.
@@ -91,6 +92,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Only the active tab of each group is built, so keep state that must survive outside the panel
 (in a signal or a provider, as `notes` above).
 
+`dock.is_visible("notes")` tells you whether a panel is on screen (the shown tab of its group,
+not behind a maximized panel), and `dock.visible_panels()` lists them. Read in `build`, they
+rebuild when the layout changes, so a panel with expensive content, such as a 3D viewport, can
+stop rendering while it is hidden.
+
 Run `cargo run --example dock_demo` in the repository to try it. The full design is in
 [`docs/docking.md`](https://github.com/aglis-lab/lobo/blob/main/docs/docking.md).
 
@@ -99,3 +105,7 @@ Run `cargo run --example dock_demo` in the repository to try it. The full design
 `SecondaryWindow { id, title, rect, child, on_change, on_close }` opens another OS window on
 desktop while it is mounted. `multi_window_supported()` tells you whether the host can; on the
 web and mobile, docking shows floating panels inside the main window instead.
+
+Input follows the window. Each window has its own modifiers and pointer lock, and a viewport
+panel moved to its own window keeps receiving raw keys and mouse motion. See
+[Editors and game viewports](/docs/guides/editor/#game-input).

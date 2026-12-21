@@ -27,8 +27,12 @@ in the repository.
 - Navigation, overlays, dialogs and modal focus trapping.
 - Touch input with fling and overscroll physics; safe areas and keyboard avoidance on mobile.
 - GPU and CPU renderers with automatic fallback.
-- All 28 Material catalog entries plus virtualized lists and grids, drag and drop, docking and
-  multiple windows.
+- All 28 Material catalog entries plus virtualized lists and adaptive grids, drag and drop,
+  docking and multiple windows.
+- Editor and game tooling on desktop: zero-copy GPU viewports on a shared `wgpu` device,
+  per-window renderer reporting for CPU fallback, raw keys and pointer-locked mouse motion per
+  window, shortcuts, context menus, double-click, a staged colour picker and native file
+  dialogs.
 
 ## Not verified yet
 
@@ -36,6 +40,10 @@ in the repository.
   browsers and on a range of physical devices.
 - **Other machines.** Tests run headless; screen readers and GPU drivers beyond the developer's
   own setup have not been tested by hand.
+- **Detached-window input with real OS events.** Headless tests cover it, and
+  `cargo run --example detached_input_smoke` checks it on macOS, but that check needs
+  Accessibility permission to post events and has not been re-run since the latest input
+  changes. Windows and Linux are not checked yet.
 - **Outside use.** No app outside the repository uses Lobo yet, so the API may still change
   before 1.0.
 

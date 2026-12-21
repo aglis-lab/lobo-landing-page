@@ -15,7 +15,7 @@ Units are logical pixels (`1 px = 1 dp`), with the origin at the top left.
 | Basics | `size`, `measure_text`, `clear` |
 | Shapes | `fill_rect` (with corner radius), `stroke_rect`, `draw_line`, `fill_circle`, `stroke_circle` |
 | Paths | `fill_polygon`, `fill_path`, `stroke_path` (SVG path data) |
-| Text and images | `draw_text`, `draw_image` with `ImageFit::{Contain, Cover, Fill, ScaleDown, None}` |
+| Text and images | `draw_text`, `draw_image` with `ImageFit::{Contain, Cover, Fill, ScaleDown, None}`, `draw_external` (an app-owned GPU texture) |
 | Clipping | `push_clip`, `push_clip_rrect`, `pop_clip` |
 | Layers | `push_opacity`, `pop_opacity` |
 
@@ -31,8 +31,12 @@ The `CustomPainter` canvas (`Recorder`) implements the same trait.
   sequence number. It can be encoded to a compact binary form for posting to a Web Worker.
 
 Draw commands: `Clear`, `FillRect`, `StrokeRect`, `Line`, `FillCircle`, `StrokeCircle`,
-`Polygon`, `FillPath`, `StrokePath`, `Text`, `Image`, `PushClip`, `PushClipRRect`, `PopClip`,
-`PushOpacity`, `PopOpacity`.
+`Polygon`, `FillPath`, `StrokePath`, `Text`, `Image`, `External`, `PushClip`, `PushClipRRect`,
+`PopClip`, `PushOpacity`, `PopOpacity`.
+
+Live images (a video, a CPU-rendered viewport) reuse one `ImageData` id with
+`ImageData::next_frame`: each backend keeps one cached copy per id and replaces it when the
+generation changes. Cached images are evicted least recently used past a 64 MiB budget.
 
 ## Fonts and text
 
@@ -57,6 +61,13 @@ rectangles, circles, capsules), polygons get anti-aliased edges, rounded clips a
 the fragment shader, and text comes from a monochrome glyph atlas plus a color atlas for emoji.
 It targets `downlevel_defaults` on native and `downlevel_webgl2_defaults` on the web (WebGPU,
 with WebGL2 fallback).
+
+On native targets it can draw on a device your app made (`share_gpu`). `DrawCmd::External`
+then samples a texture your app registered with `set_external_texture`, with no copy, which
+is how an engine viewport sits inside a Lobo panel. Textures removed or replaced through
+`remove_external_texture` / `set_external_texture` are released at the next frame, whether or
+not their id is drawn again. The CPU backend draws `External` as nothing. See
+[Editors and game viewports](/docs/guides/editor/).
 
 ## Choosing a backend
 

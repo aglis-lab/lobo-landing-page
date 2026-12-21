@@ -27,6 +27,9 @@ way you expect.
   semantic tree bridged to each platform's screen reader.
 - **Two renderers.** A CPU renderer (`vello_cpu`) and a GPU renderer (`wgpu`, including
   WebGPU and WebGL2), with automatic fallback to CPU.
+- **Editor and game tooling.** Show your engine's GPU textures inside the UI with no copy,
+  take game-style keyboard and pointer-locked mouse input, and add shortcuts, context menus
+  and native file dialogs. See [Editors and game viewports](/docs/guides/editor/).
 
 ## How it is organized
 

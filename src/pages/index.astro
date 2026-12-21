@@ -67,7 +67,7 @@ const features = [
 	},
 	{
 		title: 'CPU and GPU backends',
-		body: 'vello_cpu for software rendering, wgpu for the GPU (WebGPU and WebGL2 on the web), with automatic fallback to CPU when both are enabled.',
+		body: 'vello_cpu for software rendering, wgpu for the GPU (WebGPU and WebGL2 on the web), with automatic fallback to CPU when both are enabled. Desktop apps are told which renderer each window got.',
 	},
 	{
 		title: 'Accessible by default',
@@ -79,7 +79,26 @@ const features = [
 	},
 	{
 		title: 'Batteries included',
-		body: 'All 28 Material catalog entries, virtualized lists for 100k+ rows, date and time pickers, data tables, animations and IDE-style docking.',
+		body: 'All 28 Material catalog entries, virtualized lists and adaptive grids for 100k+ items, date, time and colour pickers, data tables, animations and IDE-style docking.',
+	},
+];
+
+const tooling = [
+	{
+		title: 'Zero-copy GPU viewports',
+		body: 'Share your wgpu device with Lobo and show the textures your engine renders in an ExternalView, with no readback. If a window falls back to the CPU renderer, Lobo tells you so you can send images instead.',
+	},
+	{
+		title: 'Game input',
+		body: 'RawInputListener gets physical keys and relative mouse motion under pointer lock. Escape, focus loss or closing the window sends Cancel, so held keys never stick.',
+	},
+	{
+		title: 'Editor interactions',
+		body: 'Shortcuts that step aside while you type, right-click context menus, double-click, a colour well that applies once, and native open-file and folder dialogs.',
+	},
+	{
+		title: 'Panels in any window',
+		body: 'Tear a docked panel off into its own OS window. Each window keeps its own keys, modifiers and pointer lock, and hidden panels can skip rendering.',
 	},
 ];
 
@@ -232,6 +251,25 @@ const platforms = [
 						</li>
 					))}
 				</ul>
+			</section>
+
+			<section class="section wrap" aria-labelledby="tooling-title">
+				<div class="section-head">
+					<h2 id="tooling-title">Built for editors and game tools</h2>
+					<p>
+						Docked panels around a live engine viewport, sharing one GPU device. These are the
+						pieces a game editor needs, tested against a real one.
+					</p>
+				</div>
+				<ul class="features">
+					{tooling.map((f) => (
+						<li>
+							<h3>{f.title}</h3>
+							<p>{f.body}</p>
+						</li>
+					))}
+				</ul>
+				<a class="more" href="/docs/guides/editor/">Build an editor with Lobo →</a>
 			</section>
 
 			<section class="section wrap" aria-labelledby="arch-title">

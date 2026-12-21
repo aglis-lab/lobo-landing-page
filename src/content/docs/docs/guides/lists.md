@@ -33,6 +33,8 @@ fn big_list() -> Widget {
   `estimated_item_extent` helps size the scrollbar before then.
 - `spacing`, `padding` and `overscan` (extra rows built off screen) are optional.
 
+## Grids
+
 `GridView` does the same for grids, with `cross_axis_count` columns:
 
 ```rust
@@ -45,6 +47,28 @@ ui!(GridView {
   item_builder: |i: usize| ui!(Card { child: Text { text: format!("{i}") } }),
 })
 ```
+
+For a grid that follows its width, such as a file browser in a resizable panel, set
+`min_cell_width` instead. Lobo fits as many columns of at least that width as the laid-out
+width allows, after `padding` and `cross_axis_spacing`, and never fewer than one:
+
+```rust
+fn thumbnails() -> Widget {
+  ui!(GridView {
+    item_count: 10_000,
+    min_cell_width: 120.0,
+    item_extent: 140.0,
+    main_axis_spacing: 8.0,
+    cross_axis_spacing: 8.0,
+    padding: Padding::all(8.0),
+    item_builder: |i: usize| ui!(Card { child: Text { text: format!("{i}") } }),
+  })
+}
+```
+
+The column count changes in the same frame as the resize, including the very first frame, so
+you never see cells laid out for the old width. The item at the top stays in view when the
+columns change.
 
 ## Controlling the scroll position
 

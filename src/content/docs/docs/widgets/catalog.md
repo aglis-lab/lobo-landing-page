@@ -64,8 +64,9 @@ To see them all running, clone the repository and run `cargo run --example galle
 | --- | --- | --- |
 | Checkbox | `Checkbox` | Standard and `tristate: true` (`tri_value: Option<Option<bool>>`, indeterminate dash). |
 | Chip | `Chip`, `ActionChip`, `FilterChip`, `ChoiceChip`, `InputChip` | Filter, choice, action, and deletable input chips. |
+| Color | `ColorPicker`, `ColorWell` | HSV square, hue and alpha bars, hex readout. `ColorWell` opens it from a swatch; with `on_applied` it stages edits until Apply. |
 | DatePicker | `CalendarDatePicker`, `DateRangePicker`, `show_date_picker`, `Date`, `DateRange` | Calendar picker, date range picker, and modal dialog helper. |
-| Menu | `MenuAnchor`, `MenuItemButton`, `DropdownMenu`, `PopupMenuButton`, `MenuBar`, `SubmenuButton` | Outside-tap and Escape/Back dismissal, keyboard navigation, cascading menu bars. |
+| Menu | `MenuAnchor`, `MenuItemButton`, `DropdownMenu`, `PopupMenuButton`, `MenuBar`, `SubmenuButton`, `ContextMenu` | Outside-tap and Escape/Back dismissal, keyboard navigation, cascading menu bars. `ContextMenu` opens at the right-click. |
 | Radio | `Radio` | Accessible radio group selection. |
 | Slider | `Slider`, `RangeSlider`, `RangeValues` | Mouse/touch/keyboard dragging, divisions snapping, value label pill popup, dual-thumb range slider. |
 | Switch | `Switch` | Animated thumb transition + semantic `Switch` role. |
@@ -81,8 +82,9 @@ To see them all running, clone the repository and run `cargo run --example galle
 
 ## Beyond the Material catalog
 
-- **Layout & Scroll**: `Row`, `Column`, `Stack`, `Positioned`, `Align`, `Center`, `SizedBox`, `Expanded`, `Flexible`, `Spacer`, `Wrap`, `Container`, `Grid` / `TaffyBox`, `ListView`, `ListViewBuilder` (virtualized), `GridView` (virtualized), `SingleChildScrollView`, `Scrollbar`, `ScrollController`, `RefreshIndicator`, `Carousel`.
-- **Media, Visuals & Interaction**: `Image` (`ImageSource::{Data, PngBytes, File}` with off-thread PNG decoding), `CircleAvatar` (`Avatar`), `Opacity`, `ClipRRect`, `MouseRegion`, `GestureDetector`, `Dismissible`, `Draggable`, `DragTarget` (typed payloads via `lobo::drag`), `PointerListener`, `CustomPaint`.
+- **Layout & Scroll**: `Row`, `Column`, `Stack`, `Positioned`, `Align`, `Center`, `SizedBox`, `Expanded`, `Flexible`, `Spacer`, `Wrap`, `Container`, `Grid` / `TaffyBox`, `ListView`, `ListViewBuilder` (virtualized), `GridView` (virtualized, fixed or adaptive columns), `SingleChildScrollView`, `Scrollbar`, `ScrollController`, `RefreshIndicator`, `Carousel`.
+- **Media, Visuals & Interaction**: `Image` (`ImageSource::{Data, PngBytes, File}` with off-thread PNG decoding), `CircleAvatar` (`Avatar`), `Opacity`, `ClipRRect`, `MouseRegion`, `GestureDetector`, `Dismissible`, `Draggable`, `DragTarget` (typed payloads via `lobo::drag`), `PointerListener`, `CustomPaint`, `ExternalView` (app-rendered GPU texture, no copy).
+- **Editor & Game Input**: `RawInputListener` (physical keys, relative mouse motion under `set_pointer_lock`, `RawInput::Cancel`), `Shortcuts` / `Shortcut`, `GestureDetector { on_double_tap }`, `SecondaryWindow`, `pick_file` / `pick_folder`. See [Editors and game viewports](/docs/guides/editor/).
 - **Data & Flows**: `DataTable` (`DataColumn`, `DataRow`, `DataCell`, sortable headers), `Stepper` (`Step`).
 - **Implicit Animations**: `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedValue`, `AnimatedSpring`.
 - **Platform & Accessibility**: `App`, `Scaffold`, `Theme`, `MediaQuery`, `SafeArea`, `Overlay`, `ModalBarrier`, `Semantics`.

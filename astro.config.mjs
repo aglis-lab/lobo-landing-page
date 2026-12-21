@@ -43,6 +43,7 @@ export default defineConfig({
 						{ label: 'Theming', slug: 'docs/guides/theming' },
 						{ label: 'Accessibility', slug: 'docs/guides/accessibility' },
 						{ label: 'Drag and drop, docking', slug: 'docs/guides/docking' },
+						{ label: 'Editors and game viewports', slug: 'docs/guides/editor' },
 					],
 				},
 				{

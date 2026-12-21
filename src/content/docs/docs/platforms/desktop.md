@@ -26,7 +26,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | `gpu` | `wgpu` (Metal, Vulkan, DX12) | A `wgpu` surface |
 
 With both features enabled, Lobo uses the GPU and falls back to the CPU renderer if no adapter
-is available. Setup errors are returned from `run_app` rather than panicking.
+is available. Setup errors are returned from `run_app` rather than panicking. Set
+`LOBO_CPU_UI=1` to force that fallback when you want to test it.
+
+If your app depends on the renderer (for example, it shows its own GPU textures in an
+`ExternalView`), start it with `run_app_with_window_renderers` instead of `run_app`. Your
+callback gets the renderer each window selected, at startup and whenever it changes. See
+[Editors and game viewports](/docs/guides/editor/#when-a-window-uses-the-cpu-renderer).
 
 ## Window features
 
@@ -47,6 +53,15 @@ Widgets set the mouse cursor with `CursorIcon` (through `MouseRegion`, `PointerL
 `SecondaryWindow` opens another OS window while it is mounted, sharing the same UI thread and
 state. Docked panels can be torn off into their own windows this way. See
 [Drag and drop, docking](/docs/guides/docking/).
+
+Each window routes keys with its own modifier state and has its own pointer lock. Raw mouse
+motion goes only to the focused window holding the OS grab, and a window that loses focus or
+closes sends `RawInput::Cancel` to its listeners.
+
+## Native dialogs
+
+`pick_file(title, filters)` and `pick_folder(title)` open the system file dialog and return the
+chosen path, or `None` if the user cancels. They are `async`; await them in a `spawn`ed task.
 
 ## Debugging
 
