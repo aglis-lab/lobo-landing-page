@@ -1,6 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import { Image } from 'astro:assets';
+import { getLoboVersion } from '../lib/lobo-release';
 import logoLight from '../assets/logo-light.svg';
 import logoDark from '../assets/logo-dark.svg';
 import showcaseLight from '../assets/shots/showcase-light.png';
@@ -13,7 +14,8 @@ const title = 'Lobo: declarative Rust UI for desktop, web and mobile';
 const description =
 	'Flutter-style widgets, fine-grained signals and ready-made components in Rust. Rendering and heavy work run off the UI thread on macOS, Linux, Windows, the web, iOS and Android.';
 const canonical = new URL('/', Astro.site).href;
-const install = `[dependencies]\nlobo-ui = "0.1"`;
+const loboVersion = await getLoboVersion();
+const install = `[dependencies]\nlobo-ui = "${loboVersion}"`;
 
 const counter = `use lobo::*;
 
@@ -183,7 +185,7 @@ const platforms = [
 		<main id="main">
 			<section class="hero wrap">
 				<div class="hero-copy">
-					<p class="pill">v0.1.0 · MIT · pre-release</p>
+					<p class="pill">v{loboVersion} · MIT</p>
 					<h1>Declarative UI in Rust, for every screen.</h1>
 					<p class="lede">
 						Lobo gives you Flutter-style widgets, fine-grained signals and a full set of

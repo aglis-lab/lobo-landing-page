@@ -3,6 +3,11 @@ title: Installation
 description: Add Lobo to a Rust project and pick a renderer.
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import { getLoboVersion } from '../../../../lib/lobo-release';
+
+export const loboVersion = await getLoboVersion();
+
 ## Requirements
 
 - Rust stable with **edition 2024** support (Rust 1.85 or newer).
@@ -12,14 +17,10 @@ description: Add Lobo to a Rust project and pick a renderer.
 
 ## Add the dependency
 
-Lobo is not on crates.io yet, so depend on the Git repository:
+Add [lobo-ui from crates.io](https://crates.io/crates/lobo-ui):
 
-```toml title="Cargo.toml"
-[dependencies]
-lobo-ui = "0.1"
-```
-
-Pin a commit with `rev = "..."` if you want reproducible builds.
+<Code lang="toml" title="Cargo.toml" code={`[dependencies]
+lobo-ui = "${loboVersion}"`} />
 
 Some examples in these docs also use `anyhow` (task results) and `log` (logging). Add
 `anyhow = "1"` and `log = "0.4"` to your dependencies if you copy them.
@@ -37,10 +38,8 @@ The renderer is picked with Cargo features. The default is the CPU renderer.
 
 To use the GPU renderer only:
 
-```toml title="Cargo.toml"
-[dependencies]
-lobo-ui = { version = "0.1", default-features = false, features = ["gpu"] }
-```
+<Code lang="toml" title="Cargo.toml" code={`[dependencies]
+lobo-ui = { version = "${loboVersion}", default-features = false, features = ["gpu"] }`} />
 
 Enable both `cpu` and `gpu` to run on the GPU and fall back to the CPU renderer when no
 adapter is available.
