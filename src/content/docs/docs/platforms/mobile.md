@@ -58,6 +58,9 @@ its insets, multi-touch, dark mode, suspend and resume, `UIPasteboard`, and `UIA
 the soft keyboard and IME through an `InputConnection`, predictive Back, `ClipboardManager`, and
 an `AccessibilityNodeProvider`.
 
+An embedded view runs the UI and draws it on the thread that calls it, normally the app's main
+thread.
+
 ## Standalone Android
 
 Enable the `android` feature (with `cpu` or `gpu`), add

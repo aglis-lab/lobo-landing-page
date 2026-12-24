@@ -45,7 +45,10 @@ drag, and Escape cancels it.
   common gestures. `on_double_tap` fires on a second tap within 350 ms.
 - `PointerListener { on_event, cursor, child }` receives every pointer event for every button
   over its child. A handled primary press captures the pointer until release.
+  `PointerEvent::Leave` arrives when the mouse moves off the child (after a held press ends) or
+  leaves the window.
 - `MouseRegion { cursor, on_enter, on_exit, on_hover, child }` changes the cursor and reports hover.
+  `on_exit` also runs if the child stopped being drawn, once the mouse next moves.
 
 ## Dockable panels
 

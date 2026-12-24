@@ -17,9 +17,9 @@ way you expect.
   fields. `ui!` builds trees from them, and a missing required field is a compile error.
 - **Fine-grained state.** A `Signal<T>` read inside `build` subscribes that node only. Setting
   it rebuilds the nodes that read it, nothing else.
-- **A responsive UI thread.** Rendering runs on its own thread (desktop) or in a Web Worker
-  (web). Heavy work goes to a worker thread with `worker::run`, and its result comes back to a
-  signal.
+- **A responsive UI thread.** On desktop, rendering runs on its own thread, and heavy work goes
+  to a worker thread with `worker::run`, which sends its result back to a signal. The
+  [web](/docs/platforms/web/) runs both on the main thread by default.
 - **Ready-made components.** All 28 entries of the Material component catalog, plus layout,
   virtualized lists and grids, animation, navigation, dialogs, forms, and IDE-style docking.
   The default theme uses the shadcn/ui Zinc palette.
@@ -33,11 +33,11 @@ way you expect.
 
 ## How it is organized
 
-You depend on one crate, `lobo`. It re-exports everything you need.
+You depend on one crate, `lobo-ui`, and import it as `lobo`. It re-exports everything you need.
 
 | Crate | What it does |
 | --- | --- |
-| `lobo` | The public crate: re-exports `lobo-core` and adds the platform runners (desktop window and render thread, web canvas and worker, Android, C ABI for embedding) |
+| `lobo-ui` | The public crate: re-exports `lobo-core` and adds the platform runners (desktop window and render thread, web canvas and worker, Android, C ABI for embedding) |
 | `lobo-core` | The headless core: widgets, signals, layout, focus, input, navigation, animation, accessibility and the `Engine`. No windowing or GPU code |
 | `lobo-macros` | `ui!`, `#[derive(Widget)]`, `#[derive(Model)]` |
 | `lobo-renderer` | The `Renderer` trait, geometry and paint types, the retained `Scene` and the `Frame` format |
@@ -46,8 +46,8 @@ You depend on one crate, `lobo`. It re-exports everything you need.
 
 ## Status
 
-Lobo is at **v0.1.0** and not yet published on crates.io; you depend on it from Git. Desktop is
-tested end to end, and web, iOS and Android builds are checked in CI. See
+Lobo is at **v0.3.0**, published on [crates.io](https://crates.io/crates/lobo-ui). Desktop is
+tested end to end, and web, iOS and Android are only compile-checked. See
 [Status](/docs/project/status/) for exactly what is verified.
 
 ## Next steps

@@ -98,7 +98,8 @@ Snack bars queue up and dismiss themselves after the given milliseconds. Pass a
 
 `MenuAnchor`, `DropdownMenu`, `PopupMenuButton` and `MenuBar` open in the overlay, close on an
 outside tap or Escape, and support keyboard navigation. `Tooltip` shows on hover, long press or
-focus. See the [widget catalog](/docs/widgets/catalog/).
+focus. Its box grows to fit the message, including your own `\n` line breaks, and stays inside
+the window. Long lines are not wrapped for you. See the [widget catalog](/docs/widgets/catalog/).
 
 ## Your own floating layers
 

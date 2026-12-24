@@ -23,10 +23,10 @@ input, IME ───▶ │ signals → build → layout → record → Frame   
   display lists into the retained `Scene`, and produces a `Frame` plus an accessibility update.
 - **Render thread.** Owns the renderer (CPU or GPU) and the OS surface. It takes the newest
   `Frame` from a one-slot mailbox: if it is busy, a newer frame replaces the waiting one, so a
-  slow raster never delays input or layout. On the web this is a Web Worker with an
-  `OffscreenCanvas`.
+  slow raster never delays input or layout. The web and embedded mobile views draw on the UI
+  thread instead; the web can use a Web Worker that you supply (see [Web](/docs/platforms/web/)).
 - **Worker pool.** A multi-threaded Tokio runtime for `worker::run` and `worker::run_async`
-  work, and the driver for timers and sockets awaited by UI tasks. Results are `Send` values
+  work on native targets (the web has none), and the driver for timers and sockets awaited by UI tasks. Results are `Send` values
   handed back to the UI thread, which wakes up to apply them.
 
 ## From a signal change to pixels
@@ -48,7 +48,7 @@ frames only while they move.
 ## Crates
 
 ```text
-lobo                 public crate: runners for desktop, web, Android, C ABI
+lobo-ui              public crate: runners for desktop, web, Android, C ABI
  ├── lobo-core       widgets, signals, layout, focus, Engine (no window, no GPU)
  │    ├── lobo-renderer   Renderer trait, Scene, Frame, text shaping
  │    └── lobo-macros     ui!, derive(Widget), derive(Model)

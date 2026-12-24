@@ -58,6 +58,28 @@ Each window routes keys with its own modifier state and has its own pointer lock
 motion goes only to the focused window holding the OS grab, and a window that loses focus or
 closes sends `RawInput::Cancel` to its listeners.
 
+## Native menus (macOS)
+
+`set_app_menus` adds your own menus to the macOS menu bar, before the Window menu.
+`set_window_menu` adds entries inside the Window menu. Both are cheap to call on every build:
+the native menu is rebuilt only when a title, shortcut or tick changes.
+
+```rust
+set_app_menus(vec![AppMenu::new(
+  "File",
+  vec![
+    AppMenuItem::item("Save", "s", false, || println!("save")),
+    AppMenuItem::separator(),
+    AppMenuItem::item("Show Grid", "", true, || println!("toggle grid")),
+  ],
+)]);
+```
+
+`AppMenuItem::item` takes the title, the key that runs it with Cmd (`""` for none), whether it is
+ticked, and the callback. Other platforms show no native menu, so draw a
+[`MenuBar`](/docs/guides/navigation/#menus-and-tooltips) there. `has_window_menu()` is `true` when
+the native menu is in the menu bar.
+
 ## Native dialogs
 
 `pick_file(title, filters)` and `pick_folder(title)` open the system file dialog and return the

@@ -3,7 +3,7 @@ title: Status
 description: What is done, what is verified, and what is not verified yet.
 ---
 
-Lobo is at **v0.1.0**, ready to publish but not yet on crates.io. This page summarizes the
+Lobo is at **v0.3.0**, published on [crates.io](https://crates.io/crates/lobo-ui). This page summarizes the
 [production readiness audit](https://github.com/aglis-lab/lobo/blob/main/docs/production-readiness.md)
 in the repository.
 
@@ -14,13 +14,15 @@ in the repository.
 | `cargo fmt`, `cargo clippy -D warnings` | Clean |
 | `cargo test --workspace` and `cargo test -p lobo-ui --all-features` | Passing (unit, integration and doc tests, none ignored) |
 | `cargo doc` with warnings as errors | Clean |
-| Web (`wasm32`), CPU and GPU | Builds |
+| Web (`wasm32`), CPU | Builds |
+| Web (`wasm32`), GPU | Does not build at the moment |
 | iOS (`aarch64-apple-ios`) and Android (`aarch64-linux-android`) | Builds |
 | CI | macOS, Linux and Windows desktop, web, iOS and Android, packaging |
 
 ## Done
 
-- Background work and rendering off the UI thread, on every platform.
+- Background work off the UI thread on native targets, and rendering off the UI thread on desktop
+  and standalone Android.
 - A host-driven `Engine` with no windowing or backend dependencies.
 - Text input with selection, clipboard, multi-line editing and IME.
 - Accessibility on desktop, web, iOS and Android.

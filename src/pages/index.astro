@@ -12,7 +12,7 @@ import counterDark from '../assets/shots/counter-dark.png';
 const repo = 'https://github.com/aglis-lab/lobo';
 const title = 'Lobo: declarative Rust UI for desktop, web and mobile';
 const description =
-	'Flutter-style widgets, fine-grained signals and ready-made components in Rust. Rendering and heavy work run off the UI thread on macOS, Linux, Windows, the web, iOS and Android.';
+	'Flutter-style widgets, fine-grained signals and ready-made components in Rust. On desktop, rendering and heavy work run off the UI thread.';
 const canonical = new URL('/', Astro.site).href;
 const loboVersion = await getLoboVersion();
 const install = `[dependencies]\nlobo-ui = "${loboVersion}"`;
@@ -61,11 +61,11 @@ const features = [
 	},
 	{
 		title: 'Rendering off the UI thread',
-		body: 'A dedicated render thread on desktop and an OffscreenCanvas worker on the web. Frames are latest-wins, so a slow raster never blocks input.',
+		body: 'A dedicated render thread on desktop and standalone Android. Frames are latest-wins, so a slow raster never blocks input.',
 	},
 	{
 		title: 'Background work built in',
-		body: 'Await I/O right on the UI thread; worker::run moves heavy work to a worker pool and hands the result back to a signal. Tasks are cancelled when the Provider that started them unmounts.',
+		body: 'Await I/O right on the UI thread; on native targets, worker::run moves heavy work to a worker pool and hands the result back to a signal. Tasks are cancelled when the Provider that started them unmounts.',
 	},
 	{
 		title: 'CPU and GPU backends',
@@ -108,7 +108,7 @@ const platforms = [
 	{ name: 'macOS', how: 'run_app', note: 'winit window, IOSurface present' },
 	{ name: 'Linux', how: 'run_app', note: 'winit window, softbuffer or wgpu' },
 	{ name: 'Windows', how: 'run_app', note: 'winit window, softbuffer or wgpu' },
-	{ name: 'Web', how: 'run_web', note: 'canvas + worker, no COOP/COEP' },
+	{ name: 'Web', how: 'run_web', note: 'canvas, no COOP/COEP' },
 	{ name: 'iOS', how: 'LoboView.swift', note: 'embedded through the C ABI' },
 	{ name: 'Android', how: 'run_android', note: 'GameActivity or LoboView.kt' },
 ];
@@ -189,8 +189,8 @@ const platforms = [
 					<h1>Declarative UI in Rust, for every screen.</h1>
 					<p class="lede">
 						Lobo gives you Flutter-style widgets, fine-grained signals and a full set of
-						ready-made components. Rendering and heavy work run on their own threads, so the UI
-						stays responsive on macOS, Linux, Windows, the web, iOS and Android.
+						ready-made components for macOS, Linux, Windows, the web, iOS and Android. On desktop,
+						rendering and heavy work run on their own threads, so the UI stays responsive.
 					</p>
 					<div class="actions">
 						<a class="btn primary" href="/docs/getting-started/introduction/">Get started</a>
@@ -276,7 +276,7 @@ const platforms = [
 
 			<section class="section wrap" aria-labelledby="arch-title">
 				<div class="section-head">
-					<h2 id="arch-title">Three threads, one rule: never block the UI</h2>
+					<h2 id="arch-title">Desktop: three threads, never block the UI</h2>
 					<p>
 						The UI thread owns your widgets and state. It hands each finished frame to the render
 						thread and heavy work to a worker pool, then gets back to handling input.

@@ -17,7 +17,7 @@ export default defineConfig({
 			logo: { light: './src/assets/logo-light.svg', dark: './src/assets/logo-dark.svg' },
 			favicon: '/favicon.svg',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
-			editLink: { baseUrl: `${repo}/edit/main/landing-page/` },
+			editLink: { baseUrl: `${repo}-landing-page/edit/main/` },
 			customCss: ['./src/styles/starlight.css'],
 			lastUpdated: true,
 			sidebar: [

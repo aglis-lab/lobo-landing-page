@@ -11,6 +11,9 @@ For a handful of items, `ListView` takes its children directly:
 ui!(ListView { children: [Text { text: "One" }, Text { text: "Two" }, Text { text: "Three" }] })
 ```
 
+When the keyboard focus moves to a child, or the list is resized, `ListView` scrolls to keep the
+focused child in view. Otherwise it stays where you scrolled it.
+
 `SingleChildScrollView` scrolls any single child, such as a long form.
 
 ## Long lists

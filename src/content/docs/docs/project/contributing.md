@@ -34,11 +34,14 @@ readiness audit. Update them in the same change when the architecture moves.
 
 ## This website
 
-The site lives in [`landing-page/`](https://github.com/aglis-lab/lobo/tree/main/landing-page).
+The site lives in its own repository,
+[lobo-landing-page](https://github.com/aglis-lab/lobo-landing-page), which the Lobo repository
+includes as the `landing-page` submodule.
 It is an [Astro](https://astro.build) site with [Starlight](https://starlight.astro.build) for the
 docs, deployed to Cloudflare.
 
 ```sh
+git submodule update --init
 cd landing-page
 bun install
 bun run dev       # http://localhost:4321
