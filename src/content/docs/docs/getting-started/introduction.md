@@ -46,7 +46,7 @@ You depend on one crate, `lobo-ui`, and import it as `lobo`. It re-exports every
 
 ## Status
 
-Lobo is at **v0.3.0**, published on [crates.io](https://crates.io/crates/lobo-ui). Desktop is
+Lobo is at **v0.3.1**, published on [crates.io](https://crates.io/crates/lobo-ui). Desktop is
 tested end to end, and web, iOS and Android are only compile-checked. See
 [Status](/docs/project/status/) for exactly what is verified.
 

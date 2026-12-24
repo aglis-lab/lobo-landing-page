@@ -3,7 +3,7 @@ title: Status
 description: What is done, what is verified, and what is not verified yet.
 ---
 
-Lobo is at **v0.3.0**, published on [crates.io](https://crates.io/crates/lobo-ui). This page summarizes the
+Lobo is at **v0.3.1**, published on [crates.io](https://crates.io/crates/lobo-ui). This page summarizes the
 [production readiness audit](https://github.com/aglis-lab/lobo/blob/main/docs/production-readiness.md)
 in the repository.
 
