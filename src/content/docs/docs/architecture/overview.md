@@ -10,7 +10,7 @@ the UI thread. Drawing happens on a render thread. Heavy work happens on a worke
 
 ```text
                 ┌───────────────── UI thread ─────────────────┐
-input, IME ───▶ │ signals → build → layout → record → Frame   │ ──▶ latest-wins mailbox
+input, IME ───▶ │ signals → build → layout → record → Frame   │ ──▶ mailbox
                 └──────────────────────────────▲───────────────┘            │
                                                │ results                    ▼
                 ┌──── worker pool ─────────────┴┐        ┌──── render thread ────┐
@@ -21,8 +21,8 @@ input, IME ───▶ │ signals → build → layout → record → Frame   
 - **UI thread.** Runs the `Engine`: handles input, IME, resize and accessibility actions, polls
   UI tasks, rebuilds widgets whose signals changed, lays out what is dirty, records changed
   display lists into the retained `Scene`, and produces a `Frame` plus an accessibility update.
-- **Render thread.** Owns the renderer (CPU or GPU) and the OS surface. It takes the newest
-  `Frame` from a one-slot mailbox: if it is busy, a newer frame replaces the waiting one, so a
+- **Render thread.** Owns the renderer (CPU or GPU) and the OS surface. It takes frames
+  from a mailbox: a waiting frame is dropped only when a newer one redraws all of its area, so a
   slow raster never delays input or layout. The web and embedded mobile views draw on the UI
   thread instead; the web can use a Web Worker that you supply (see [Web](/docs/platforms/web/)).
 - **Worker pool.** A multi-threaded Tokio runtime for `worker::run` and `worker::run_async`

@@ -61,7 +61,7 @@ const features = [
 	},
 	{
 		title: 'Rendering off the UI thread',
-		body: 'A dedicated render thread on desktop and standalone Android. Frames are latest-wins, so a slow raster never blocks input.',
+		body: 'A dedicated render thread on desktop and standalone Android. A waiting frame is dropped only when a newer one redraws all of its area, so a slow raster never blocks input.',
 	},
 	{
 		title: 'Background work built in',
@@ -96,11 +96,11 @@ const tooling = [
 	},
 	{
 		title: 'Editor interactions',
-		body: 'Shortcuts that step aside while you type, right-click context menus, double-click, a colour well that applies once, and native open-file and folder dialogs.',
+		body: 'Shortcuts that step aside while you type, right-click context menus, double-click, a colour well that applies once, and native open-file and folder dialogs, plus files dropped in from the Finder or Explorer and IME for views that draw their own text.',
 	},
 	{
 		title: 'Panels in any window',
-		body: 'Tear a docked panel off into its own OS window. Each window keeps its own keys, modifiers and pointer lock, and hidden panels can skip rendering.',
+		body: 'Tear a docked panel off into its own OS window. Each window keeps its own keys, modifiers and pointer lock, and hidden panels can skip rendering. Tabs can show their own title and ask before closing.',
 	},
 ];
 
@@ -282,7 +282,7 @@ const platforms = [
 						thread and heavy work to a worker pool, then gets back to handling input.
 					</p>
 				</div>
-				<div class="lanes" role="img" aria-label="Diagram: the UI thread handles input, signals, build, layout and records a Frame. Frames go to the render thread through a latest-wins mailbox, which rasterizes and presents. Heavy work goes to a worker pool and returns results to signals.">
+				<div class="lanes" role="img" aria-label="Diagram: the UI thread handles input, signals, build, layout and records a Frame. Frames go to the render thread through a mailbox that drops covered frames, which rasterizes and presents. Heavy work goes to a worker pool and returns results to signals.">
 					<div class="lane">
 						<span class="lane-name">Worker pool</span>
 						<div class="steps"><span>worker::run(...)</span><span>decode, parse</span><span class="ret">result → Signal</span></div>
@@ -293,7 +293,7 @@ const platforms = [
 					</div>
 					<div class="lane">
 						<span class="lane-name">Render thread</span>
-						<div class="steps"><span class="ret">latest Frame</span><span>raster (CPU or GPU)</span><span>present</span></div>
+						<div class="steps"><span class="ret">newest Frame</span><span>raster (CPU or GPU)</span><span>present</span></div>
 					</div>
 				</div>
 				<a class="more" href="/docs/architecture/overview/">How the pipeline works →</a>

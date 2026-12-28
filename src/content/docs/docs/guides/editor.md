@@ -107,6 +107,9 @@ fn game_view(child: Widget) -> Widget {
 | `RawInput::MouseMotion { dx, dy }` | Only while it holds the lock: `set_pointer_lock(Some(focus_id))`. The OS cursor is hidden and held in place |
 | `RawInput::Cancel` | Escape releases the lock, the window loses focus or closes, or the locking listener unmounts. Clear held keys here, or they stick |
 
+`ImeTarget { focus_id, cursor_rect, on_ime, child }` gives a view that draws its own text (a
+terminal, a code editor) composed input: accents, Chinese, dictation.
+
 Return `true` from `on_input` when you used the input: a used key press is not delivered
 again as an ordinary key event, so `W` moves the camera instead of firing a shortcut.
 

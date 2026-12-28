@@ -47,6 +47,9 @@ drag, and Escape cancels it.
   over its child. A handled primary press captures the pointer until release.
   `PointerEvent::Leave` arrives when the mouse moves off the child (after a held press ends) or
   leaves the window.
+- Files dragged in from the Finder or Explorer are a drag too, with a `DroppedFiles(Vec<PathBuf>)`
+  payload: accept it in a `DragTarget` with `d.get::<DroppedFiles>()`. macOS reports the pointer
+  position throughout; elsewhere the last known position is used.
 - `MouseRegion { cursor, on_enter, on_exit, on_hover, child }` changes the cursor and reports hover.
   `on_exit` also runs if the child stopped being drawn, once the mouse next moves.
 
@@ -87,7 +90,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 | Piece | Role |
 | --- | --- |
-| `PanelRegistry` / `PanelDef` | Each panel kind: id, title and a builder for its content |
+| `PanelRegistry` / `PanelDef` | Each panel kind: id, title and a builder for its content. Optional `title_of` gives a tab its own text (a document, a running program); `on_close` returns `false` to keep the panel open, e.g. to ask first |
 | `DockLayout` | Pure data: the split tree per area, floating panels, the maximized panel |
 | `DockController` | Owns the `Signal<DockLayout>` and applies every change |
 | `DockArea` | The widget that shows one area and accepts drops |
